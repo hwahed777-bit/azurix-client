@@ -10,7 +10,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.2.1' }
       - run: |
-          unzip -o azurix-source.zip
+          for f in *.zip; do
+            if unzip -p "$f" build.gradle | grep -q "2.1.0"; then unzip -o "$f"; fi
+          done
+          grep -q "2.1.0" build.gradle
           gradle build --no-daemon
       - uses: actions/upload-artifact@v4
         with: { name: azurix-jar, path: build/libs/*.jar }
